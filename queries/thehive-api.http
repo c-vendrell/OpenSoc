@@ -1,0 +1,42 @@
+### TheHive status
+GET http://192.168.1.167:9000/api/v1/status
+Authorization: Bearer <THEHIVE_API_KEY>
+
+### List latest alerts
+POST http://192.168.1.167:9000/api/v1/query
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "query": [
+    { "_name": "listAlert" },
+    { "_name": "sort", "_fields": [{ "_createdAt": "desc" }] },
+    { "_name": "page", "from": 0, "to": 5 }
+  ]
+}
+
+### List latest cases
+POST http://192.168.1.167:9000/api/v1/query
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "query": [
+    { "_name": "listCase" },
+    { "_name": "sort", "_fields": [{ "_createdAt": "desc" }] },
+    { "_name": "page", "from": 0, "to": 5 }
+  ]
+}
+
+### Get observables for an alert
+POST http://192.168.1.167:9000/api/v1/query
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "query": [
+    { "_name": "getAlert", "idOrName": "<ALERT_ID>" },
+    { "_name": "observables" },
+    { "_name": "page", "from": 0, "to": 10 }
+  ]
+}

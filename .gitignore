@@ -1,0 +1,20 @@
+# Keep this repository documentation-only. Do not commit secrets, live data, or stack state.
+*.env
+*.key
+*.pem
+*.crt
+*.csr
+*.p12
+*.jks
+*secret*
+*password*
+*credential*
+*token*
+data/
+logs/
+tmp/
+backup/
+*.tgz
+*.tar
+*.tar.gz
+*.zip

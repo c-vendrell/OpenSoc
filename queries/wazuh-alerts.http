@@ -1,0 +1,53 @@
+### Latest 5551 brute force event for public IOC IP
+GET wazuh-alerts-*/_search
+{
+  "size": 3,
+  "sort": [
+    { "@timestamp": { "order": "desc" } }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        { "range": { "@timestamp": { "gte": "now-10m" } } },
+        { "term": { "rule.id": "5551" } },
+        { "term": { "data.srcip": "45.33.109.18" } }
+      ]
+    }
+  }
+}
+
+### Latest 5715 successful login for denylisted admin from localhost
+GET wazuh-alerts-*/_search
+{
+  "size": 3,
+  "sort": [
+    { "@timestamp": { "order": "desc" } }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        { "range": { "@timestamp": { "gte": "now-10m" } } },
+        { "term": { "rule.id": "5715" } },
+        { "term": { "data.dstuser": "admin" } },
+        { "term": { "data.srcip": "127.0.0.1" } }
+      ]
+    }
+  }
+}
+
+### Latest rule 5551 or 5715 events
+GET wazuh-alerts-*/_search
+{
+  "size": 10,
+  "sort": [
+    { "@timestamp": { "order": "desc" } }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        { "range": { "@timestamp": { "gte": "now-30m" } } },
+        { "terms": { "rule.id": ["5551", "5715"] } }
+      ]
+    }
+  }
+}

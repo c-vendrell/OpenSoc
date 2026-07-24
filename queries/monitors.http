@@ -1,0 +1,24 @@
+### Get 5551 brute force monitor
+GET _plugins/_alerting/monitors/C36bs54Beev06nqygFxF
+
+### Get 5715 denyuser monitor
+GET _plugins/_alerting/monitors/IX4dtJ4Beev06nqyYF6R
+
+### List all monitors
+GET _plugins/_alerting/monitors/_search
+{
+  "query": {
+    "match_all": {}
+  }
+}
+
+### List notification channels
+GET _plugins/_notifications/configs
+
+### Execute 5551 monitor manually
+POST _plugins/_alerting/monitors/C36bs54Beev06nqygFxF/_execute
+{}
+
+### Execute 5715 monitor manually
+POST _plugins/_alerting/monitors/IX4dtJ4Beev06nqyYF6R/_execute
+{}

@@ -1,0 +1,50 @@
+### Get denylist/allowlist policy document
+GET soc-user-lists/_doc/ssh-success-login-policy
+
+### Add user to denylist
+POST soc-user-lists/_update/ssh-success-login-policy
+{
+  "script": {
+    "source": "if (!ctx._source.denyusers.contains(params.user)) { ctx._source.denyusers.add(params.user) }",
+    "lang": "painless",
+    "params": {
+      "user": "new_user"
+    }
+  }
+}
+
+### Remove user from denylist
+POST soc-user-lists/_update/ssh-success-login-policy
+{
+  "script": {
+    "source": "ctx._source.denyusers.removeIf(user -> user == params.user)",
+    "lang": "painless",
+    "params": {
+      "user": "old_user"
+    }
+  }
+}
+
+### Add user to allowlist
+POST soc-user-lists/_update/ssh-success-login-policy
+{
+  "script": {
+    "source": "if (!ctx._source.allowusers.contains(params.user)) { ctx._source.allowusers.add(params.user) }",
+    "lang": "painless",
+    "params": {
+      "user": "new_user"
+    }
+  }
+}
+
+### Remove user from allowlist
+POST soc-user-lists/_update/ssh-success-login-policy
+{
+  "script": {
+    "source": "ctx._source.allowusers.removeIf(user -> user == params.user)",
+    "lang": "painless",
+    "params": {
+      "user": "old_user"
+    }
+  }
+}
