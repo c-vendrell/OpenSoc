@@ -1,0 +1,42 @@
+### Create TheHive alert webhook notification channel
+### Save the returned config_id as <THEHIVE_ALERT_CHANNEL_ID>.
+POST _plugins/_notifications/configs
+{
+  "config": {
+    "name": "thehive-webhook",
+    "description": "Create TheHive alerts from Wazuh rule 5551",
+    "config_type": "webhook",
+    "is_enabled": true,
+    "webhook": {
+      "url": "<THEHIVE_INTERNAL_URL>/api/v1/alert",
+      "header_params": {
+        "Authorization": "Bearer <THEHIVE_API_KEY>",
+        "Content-Type": "application/json"
+      },
+      "method": "POST"
+    }
+  }
+}
+
+### Create TheHive case webhook notification channel
+### Save the returned config_id as <THEHIVE_CASE_CHANNEL_ID>.
+POST _plugins/_notifications/configs
+{
+  "config": {
+    "name": "thehive-case-webhook",
+    "description": "Create TheHive cases from Wazuh denylisted successful login detections",
+    "config_type": "webhook",
+    "is_enabled": true,
+    "webhook": {
+      "url": "<THEHIVE_INTERNAL_URL>/api/v1/case",
+      "header_params": {
+        "Authorization": "Bearer <THEHIVE_API_KEY>",
+        "Content-Type": "application/json"
+      },
+      "method": "POST"
+    }
+  }
+}
+
+### Verify notification channels
+GET _plugins/_notifications/configs

@@ -1,0 +1,52 @@
+### Create the user policy index
+PUT soc-user-lists
+{
+  "mappings": {
+    "properties": {
+      "denyusers": { "type": "keyword" },
+      "allowusers": { "type": "keyword" },
+      "description": { "type": "text" },
+      "updated_at": { "type": "date" }
+    }
+  }
+}
+
+### Create or replace the SSH successful-login policy document
+PUT soc-user-lists/_doc/ssh-success-login-policy
+{
+  "denyusers": [
+    "root",
+    "admin",
+    "administrator",
+    "test",
+    "guest",
+    "backup",
+    "oracle",
+    "postgres",
+    "mysql",
+    "jenkins",
+    "git",
+    "ftp",
+    "deploy",
+    "ansible",
+    "service",
+    "support",
+    "monitoring",
+    "security",
+    "auditor",
+    "disabled",
+    "wazuhhack"
+  ],
+  "allowusers": [
+    "ubuntu",
+    "socadmin"
+  ],
+  "description": "SSH successful-login user policy for Wazuh/OpenSearch Alerting demo. If Wazuh rule 5715 has data.dstuser in denyusers, create a TheHive case.",
+  "updated_at": "2026-06-11T00:00:00Z"
+}
+
+### Verify the mapping
+GET soc-user-lists/_mapping
+
+### Verify the policy document
+GET soc-user-lists/_doc/ssh-success-login-policy

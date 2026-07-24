@@ -70,6 +70,8 @@ POST soc-user-lists/_update/ssh-success-login-policy
 
 ## Get Monitors
 
+These IDs belong to the reference POC. A rebuild can generate different IDs.
+
 ```http
 GET _plugins/_alerting/monitors/C36bs54Beev06nqygFxF
 ```

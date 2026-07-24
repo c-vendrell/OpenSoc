@@ -11,8 +11,8 @@ Show two SOC detections:
 
 | Service | URL |
 |---|---|
-| Wazuh Dashboard | `https://192.168.1.167:8443` |
-| TheHive | `http://192.168.1.167:9000` |
+| Wazuh Dashboard | `<WAZUH_DASHBOARD_URL>` |
+| TheHive | `<THEHIVE_PUBLIC_URL>` |
 
 Use credentials from the protected local runbook, not from this repo.
 
@@ -29,8 +29,8 @@ Use credentials from the protected local runbook, not from this repo.
 ## Generate Events
 
 ```bash
-/root/simulate_ssh_bruteforce_wazuh.sh --ip 45.33.109.18
-/root/simulate_ssh_success_denyuser_wazuh.sh --user admin --ip 127.0.0.1 --sleep 0
+./scripts/simulate_ssh_bruteforce_wazuh.sh --ip 45.33.109.18
+./scripts/simulate_ssh_success_denyuser_wazuh.sh --user admin --ip 127.0.0.1 --sleep 0
 ```
 
 Wait 60 to 90 seconds for Wazuh indexing and OpenSearch Alerting schedules.

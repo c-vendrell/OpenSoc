@@ -1,0 +1,202 @@
+### Create monitor: Wazuh 5551 brute force to TheHive Alert
+### Replace <THEHIVE_ALERT_CHANNEL_ID> with the config_id returned by bootstrap-notifications.http.
+POST _plugins/_alerting/monitors
+{
+  "type": "monitor",
+  "schema_version": 8,
+  "name": "wazuh-5551-bruteforce-to-thehive",
+  "monitor_type": "query_level_monitor",
+  "enabled": true,
+  "schedule": {
+    "period": {
+      "interval": 1,
+      "unit": "MINUTES"
+    }
+  },
+  "inputs": [
+    {
+      "search": {
+        "indices": [
+          "wazuh-alerts-*"
+        ],
+        "query": {
+          "size": 1,
+          "query": {
+            "bool": {
+              "filter": [
+                {
+                  "range": {
+                    "@timestamp": {
+                      "from": "{{period_end}}||-2m",
+                      "to": "{{period_end}}",
+                      "include_lower": true,
+                      "include_upper": true,
+                      "format": "epoch_millis"
+                    }
+                  }
+                },
+                {
+                  "term": {
+                    "rule.id": {
+                      "value": "5551"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "sort": [
+            {
+              "@timestamp": {
+                "order": "desc"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "query_level_trigger": {
+        "name": "wazuh-5551-bruteforce",
+        "severity": "1",
+        "condition": {
+          "script": {
+            "source": "ctx.results[0].hits.total.value > 0",
+            "lang": "painless"
+          }
+        },
+        "actions": [
+          {
+            "name": "create-thehive-alert",
+            "destination_id": "<THEHIVE_ALERT_CHANNEL_ID>",
+            "message_template": {
+              "source": "{ \"type\": \"wazuh\", \"source\": \"wazuh-indexer\", \"sourceRef\": \"{{ctx.results.0.hits.hits.0._source.id}}\", \"title\": \"Wazuh 5551 - PAM multiple failed logins on {{ctx.results.0.hits.hits.0._source.agent.name}}\", \"description\": \"Wazuh detected PAM multiple failed logins in a small period of time. Rule: 5551. Agent: {{ctx.results.0.hits.hits.0._source.agent.name}} ({{ctx.results.0.hits.hits.0._source.agent.id}} / {{ctx.results.0.hits.hits.0._source.agent.ip}}). Source IP: {{ctx.results.0.hits.hits.0._source.data.srcip}}. Location: {{ctx.results.0.hits.hits.0._source.location}}. Decoder: {{ctx.results.0.hits.hits.0._source.decoder.name}}. MITRE: T1110. Wazuh event id: {{ctx.results.0.hits.hits.0._source.id}}.\", \"severity\": 3, \"tlp\": 2, \"pap\": 2, \"tags\": [\"wazuh\", \"bruteforce\", \"ssh\", \"pam\", \"rule:5551\", \"mitre:T1110\"], \"observables\": [ { \"dataType\": \"ip\", \"data\": \"{{ctx.results.0.hits.hits.0._source.data.srcip}}\", \"message\": \"Source IP observed in Wazuh rule 5551 SSH brute force alert\", \"tags\": [\"wazuh\", \"srcip\", \"ssh\", \"bruteforce\", \"rule:5551\"], \"ioc\": true, \"sighted\": true, \"tlp\": 2 } ], \"customFields\": { \"wazuh_rule_id\": \"5551\", \"wazuh_rule_level\": 10, \"wazuh_agent_id\": \"{{ctx.results.0.hits.hits.0._source.agent.id}}\", \"wazuh_agent_name\": \"{{ctx.results.0.hits.hits.0._source.agent.name}}\", \"wazuh_agent_ip\": \"{{ctx.results.0.hits.hits.0._source.agent.ip}}\", \"wazuh_srcip\": \"{{ctx.results.0.hits.hits.0._source.data.srcip}}\", \"wazuh_location\": \"{{ctx.results.0.hits.hits.0._source.location}}\", \"wazuh_decoder\": \"{{ctx.results.0.hits.hits.0._source.decoder.name}}\", \"wazuh_mitre_id\": \"T1110\", \"wazuh_event_id\": \"{{ctx.results.0.hits.hits.0._source.id}}\" } }",
+              "lang": "mustache"
+            },
+            "throttle_enabled": true,
+            "subject_template": {
+              "source": "Wazuh 5551 brute force",
+              "lang": "mustache"
+            },
+            "throttle": {
+              "value": 5,
+              "unit": "MINUTES"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+
+### Create monitor: Wazuh 5715 denylisted successful login to TheHive Case
+### Replace <THEHIVE_CASE_CHANNEL_ID> with the config_id returned by bootstrap-notifications.http.
+POST _plugins/_alerting/monitors
+{
+  "type": "monitor",
+  "schema_version": 8,
+  "name": "wazuh-5715-denylisted-user-login-to-thehive-case",
+  "monitor_type": "query_level_monitor",
+  "enabled": true,
+  "schedule": {
+    "period": {
+      "interval": 1,
+      "unit": "MINUTES"
+    }
+  },
+  "inputs": [
+    {
+      "search": {
+        "indices": [
+          "wazuh-alerts-*"
+        ],
+        "query": {
+          "size": 1,
+          "query": {
+            "bool": {
+              "filter": [
+                {
+                  "range": {
+                    "@timestamp": {
+                      "from": "{{period_end}}||-2m",
+                      "to": "{{period_end}}",
+                      "include_lower": true,
+                      "include_upper": true,
+                      "format": "epoch_millis"
+                    }
+                  }
+                },
+                {
+                  "term": {
+                    "rule.id": {
+                      "value": "5715"
+                    }
+                  }
+                },
+                {
+                  "terms": {
+                    "data.dstuser": {
+                      "index": "soc-user-lists",
+                      "id": "ssh-success-login-policy",
+                      "path": "denyusers"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "sort": [
+            {
+              "@timestamp": {
+                "order": "desc"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "query_level_trigger": {
+        "name": "wazuh-5715-denylisted-user-login",
+        "severity": "1",
+        "condition": {
+          "script": {
+            "source": "ctx.results[0].hits.total.value > 0",
+            "lang": "painless"
+          }
+        },
+        "actions": [
+          {
+            "name": "create-thehive-case",
+            "destination_id": "<THEHIVE_CASE_CHANNEL_ID>",
+            "message_template": {
+              "source": "{ \"title\": \"Wazuh 5715 - Denylisted user successful SSH login: {{ctx.results.0.hits.hits.0._source.data.dstuser}}\", \"description\": \"Wazuh detected a successful SSH login for a user present in the OpenSearch denylist. Rule: 5715. User: {{ctx.results.0.hits.hits.0._source.data.dstuser}}. Source IP: {{ctx.results.0.hits.hits.0._source.data.srcip}}. Source port: {{ctx.results.0.hits.hits.0._source.data.srcport}}. Agent: {{ctx.results.0.hits.hits.0._source.agent.name}} ({{ctx.results.0.hits.hits.0._source.agent.id}} / {{ctx.results.0.hits.hits.0._source.agent.ip}}). Location: {{ctx.results.0.hits.hits.0._source.location}}. Decoder: {{ctx.results.0.hits.hits.0._source.decoder.name}}. MITRE: T1078, T1021. Wazuh event id: {{ctx.results.0.hits.hits.0._source.id}}. Denylist source: soc-user-lists/_doc/ssh-success-login-policy.denyusers.\", \"severity\": 3, \"tlp\": 2, \"pap\": 2, \"tags\": [\"wazuh\", \"ssh\", \"login_success\", \"denyuser\", \"rule:5715\", \"mitre:T1078\", \"mitre:T1021\"], \"customFields\": { \"wazuh_rule_id\": \"5715\", \"wazuh_rule_level\": 3, \"wazuh_agent_id\": \"{{ctx.results.0.hits.hits.0._source.agent.id}}\", \"wazuh_agent_name\": \"{{ctx.results.0.hits.hits.0._source.agent.name}}\", \"wazuh_agent_ip\": \"{{ctx.results.0.hits.hits.0._source.agent.ip}}\", \"wazuh_srcip\": \"{{ctx.results.0.hits.hits.0._source.data.srcip}}\", \"wazuh_dstuser\": \"{{ctx.results.0.hits.hits.0._source.data.dstuser}}\", \"wazuh_location\": \"{{ctx.results.0.hits.hits.0._source.location}}\", \"wazuh_decoder\": \"{{ctx.results.0.hits.hits.0._source.decoder.name}}\", \"wazuh_mitre_id\": \"T1078,T1021\", \"wazuh_event_id\": \"{{ctx.results.0.hits.hits.0._source.id}}\" } }",
+              "lang": "mustache"
+            },
+            "throttle_enabled": true,
+            "subject_template": {
+              "source": "Wazuh 5715 denylisted successful SSH login",
+              "lang": "mustache"
+            },
+            "throttle": {
+              "value": 1,
+              "unit": "MINUTES"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+
+### List monitors after creation
+GET _plugins/_alerting/monitors/_search
+{
+  "query": {
+    "match_all": {}
+  }
+}

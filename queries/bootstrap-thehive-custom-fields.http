@@ -1,0 +1,160 @@
+### TheHive custom fields for Wazuh data
+### Run with an account that has manageCustomField permission.
+
+### wazuh_rule_id
+POST <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "name": "wazuh_rule_id",
+  "displayName": "Wazuh Rule ID",
+  "group": "wazuh",
+  "description": "Wazuh rule identifier",
+  "type": "string",
+  "mandatory": false
+}
+
+### wazuh_rule_level
+POST <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "name": "wazuh_rule_level",
+  "displayName": "Wazuh Rule Level",
+  "group": "wazuh",
+  "description": "Wazuh rule severity level",
+  "type": "integer",
+  "mandatory": false
+}
+
+### wazuh_agent_id
+POST <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "name": "wazuh_agent_id",
+  "displayName": "Wazuh Agent ID",
+  "group": "wazuh",
+  "description": "Wazuh agent identifier",
+  "type": "string",
+  "mandatory": false
+}
+
+### wazuh_agent_name
+POST <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "name": "wazuh_agent_name",
+  "displayName": "Wazuh Agent Name",
+  "group": "wazuh",
+  "description": "Wazuh agent name",
+  "type": "string",
+  "mandatory": false
+}
+
+### wazuh_agent_ip
+POST <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "name": "wazuh_agent_ip",
+  "displayName": "Wazuh Agent IP",
+  "group": "wazuh",
+  "description": "Wazuh agent IP address",
+  "type": "string",
+  "mandatory": false
+}
+
+### wazuh_srcip
+POST <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "name": "wazuh_srcip",
+  "displayName": "Wazuh Source IP",
+  "group": "wazuh",
+  "description": "Source IP reported by Wazuh",
+  "type": "string",
+  "mandatory": false
+}
+
+### wazuh_dstuser
+POST <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "name": "wazuh_dstuser",
+  "displayName": "Wazuh Destination User",
+  "group": "wazuh",
+  "description": "Destination username reported by Wazuh",
+  "type": "string",
+  "mandatory": false
+}
+
+### wazuh_location
+POST <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "name": "wazuh_location",
+  "displayName": "Wazuh Location",
+  "group": "wazuh",
+  "description": "Wazuh event location",
+  "type": "string",
+  "mandatory": false
+}
+
+### wazuh_decoder
+POST <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "name": "wazuh_decoder",
+  "displayName": "Wazuh Decoder",
+  "group": "wazuh",
+  "description": "Wazuh decoder name",
+  "type": "string",
+  "mandatory": false
+}
+
+### wazuh_mitre_id
+POST <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "name": "wazuh_mitre_id",
+  "displayName": "Wazuh MITRE ID",
+  "group": "wazuh",
+  "description": "Primary MITRE technique ID from Wazuh",
+  "type": "string",
+  "mandatory": false
+}
+
+### wazuh_event_id
+POST <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>
+Content-Type: application/json
+
+{
+  "name": "wazuh_event_id",
+  "displayName": "Wazuh Event ID",
+  "group": "wazuh",
+  "description": "Wazuh event identifier from alert source",
+  "type": "string",
+  "mandatory": false
+}
+
+### Verify custom fields
+GET <THEHIVE_PUBLIC_URL>/api/v1/customField
+Authorization: Bearer <THEHIVE_API_KEY>

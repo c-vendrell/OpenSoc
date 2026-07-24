@@ -23,7 +23,7 @@ pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser
 ## Demo Command
 
 ```bash
-/root/simulate_ssh_bruteforce_wazuh.sh --ip 45.33.109.18
+./scripts/simulate_ssh_bruteforce_wazuh.sh --ip 45.33.109.18
 ```
 
 ## Wazuh Query

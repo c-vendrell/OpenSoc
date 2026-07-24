@@ -23,6 +23,11 @@ This repo intentionally avoids real passwords, API keys, private keys, certifica
 | Path | Purpose |
 |---|---|
 | `docs/architecture.md` | Deployment and network overview |
+| `docs/rebuild-from-zero.md` | End-to-end rebuild procedure |
+| `docs/stacks-wazuh.md` | Sanitized Wazuh stack notes |
+| `docs/stacks-thehive.md` | Sanitized TheHive stack notes |
+| `docs/thehive-setup.md` | TheHive org, users, license, and custom fields |
+| `docs/opensearch-alerting-setup.md` | OpenSearch denylist, channels, and monitors |
 | `docs/wazuh-thehive-flow.md` | End-to-end integration flow |
 | `docs/rule-5551-bruteforce.md` | Brute force use case |
 | `docs/rule-5715-denyuser.md` | Denylisted successful login use case |
@@ -30,24 +35,25 @@ This repo intentionally avoids real passwords, API keys, private keys, certifica
 | `docs/demo-runbook.md` | Demo execution order |
 | `docs/cortex-notes.md` | Cortex integration status |
 | `docs/troubleshooting.md` | Fast troubleshooting |
-| `queries/*.http` | Copy/paste OpenSearch and TheHive API queries |
-| `scripts/README.md` | Existing demo scripts and usage |
+| `queries/*.http` | Copy/paste OpenSearch and TheHive API queries, including bootstrap snippets |
+| `scripts/*.sh` | Demo event generators |
+| `config-examples/*.example` | Placeholder-only local config templates |
 
 ## URLs
 
 | Service | URL |
 |---|---|
-| Wazuh Dashboard | `https://192.168.1.167:8443` |
-| Wazuh Indexer API | `https://192.168.1.167:9200` |
-| TheHive | `http://192.168.1.167:9000` |
+| Wazuh Dashboard | `<WAZUH_DASHBOARD_URL>` |
+| Wazuh Indexer API | `<WAZUH_INDEXER_URL>` |
+| TheHive | `<THEHIVE_PUBLIC_URL>` |
 
 ## Demo Summary
 
 Run these from the host to generate fresh Wazuh detections:
 
 ```bash
-/root/simulate_ssh_bruteforce_wazuh.sh --ip 45.33.109.18
-/root/simulate_ssh_success_denyuser_wazuh.sh --user admin --ip 127.0.0.1 --sleep 0
+./scripts/simulate_ssh_bruteforce_wazuh.sh --ip 45.33.109.18
+./scripts/simulate_ssh_success_denyuser_wazuh.sh --user admin --ip 127.0.0.1 --sleep 0
 ```
 
 Expected results:

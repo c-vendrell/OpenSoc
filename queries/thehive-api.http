@@ -1,9 +1,9 @@
 ### TheHive status
-GET http://192.168.1.167:9000/api/v1/status
+GET <THEHIVE_PUBLIC_URL>/api/v1/status
 Authorization: Bearer <THEHIVE_API_KEY>
 
 ### List latest alerts
-POST http://192.168.1.167:9000/api/v1/query
+POST <THEHIVE_PUBLIC_URL>/api/v1/query
 Authorization: Bearer <THEHIVE_API_KEY>
 Content-Type: application/json
 
@@ -16,7 +16,7 @@ Content-Type: application/json
 }
 
 ### List latest cases
-POST http://192.168.1.167:9000/api/v1/query
+POST <THEHIVE_PUBLIC_URL>/api/v1/query
 Authorization: Bearer <THEHIVE_API_KEY>
 Content-Type: application/json
 
@@ -29,7 +29,7 @@ Content-Type: application/json
 }
 
 ### Get observables for an alert
-POST http://192.168.1.167:9000/api/v1/query
+POST <THEHIVE_PUBLIC_URL>/api/v1/query
 Authorization: Bearer <THEHIVE_API_KEY>
 Content-Type: application/json
 

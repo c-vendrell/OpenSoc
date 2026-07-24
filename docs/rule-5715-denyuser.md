@@ -30,7 +30,7 @@ Accepted password for admin from 127.0.0.1 port 50222 ssh2
 ## Demo Command
 
 ```bash
-/root/simulate_ssh_success_denyuser_wazuh.sh --user admin --ip 127.0.0.1 --sleep 0
+./scripts/simulate_ssh_success_denyuser_wazuh.sh --user admin --ip 127.0.0.1 --sleep 0
 ```
 
 ## Denylist Index

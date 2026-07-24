@@ -1,3 +1,6 @@
+### Existing monitor IDs from the reference POC.
+### A rebuild will generate different IDs unless you explicitly reuse them.
+
 ### Get 5551 brute force monitor
 GET _plugins/_alerting/monitors/C36bs54Beev06nqygFxF
 
