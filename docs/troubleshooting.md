@@ -43,11 +43,24 @@ Check monitor throttles:
 - `5551`: `5 MINUTES`
 - `5715`: `1 MINUTES`
 
-## TheHive Is Read-Only
+## TheHive Object Creation Fails
 
-TheHive may enter read-only mode after license expiry. Existing cases and alerts may still be visible, but new object creation can fail.
+The reference POC expects an active Community license and enabled write paths.
 
-Use the Wazuh live detections and previously created TheHive evidence as a fallback demo.
+Check status:
+
+```bash
+curl -s -H 'Authorization: Bearer <THEHIVE_API_KEY>' '<THEHIVE_PUBLIC_URL>/api/v1/status'
+```
+
+Expected license fields:
+
+```text
+plan=Community
+isValid=true
+```
+
+If status is valid, check the OpenSearch notification channel API key, TheHive user permissions, and TheHive logs.
 
 ## Denylist Does Not Match
 

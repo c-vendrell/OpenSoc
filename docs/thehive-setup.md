@@ -18,11 +18,18 @@ Required users:
 
 The integration user needs an API key and permissions to create alerts and cases in the `soc` organization. The admin user needs `manageCustomField` to create custom fields.
 
-## License State
+## Community License
 
-TheHive can enter read-only mode when the license expires. In that state, existing alerts/cases may remain visible but new alerts, cases, and custom fields can fail to create.
+The reference POC uses an active TheHive Community license.
 
-Apply a valid license before rebuilding or testing write paths.
+Expected status from `/api/v1/status`:
+
+```text
+plan=Community
+isValid=true
+```
+
+With this license active, TheHive write paths are available for creating custom fields, alerts, cases, and observables.
 
 ## Custom Fields
 

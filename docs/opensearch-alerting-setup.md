@@ -139,4 +139,4 @@ POST _plugins/_alerting/monitors/<MONITOR_ID>/_execute
 {}
 ```
 
-If a monitor finds matching hits but no TheHive object is created, check notification channel credentials, TheHive license state, and TheHive logs.
+If a monitor finds matching hits but no TheHive object is created, check notification channel credentials, TheHive API permissions, TheHive Community license status, and TheHive logs.

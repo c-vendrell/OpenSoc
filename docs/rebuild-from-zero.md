@@ -10,6 +10,8 @@ This procedure recreates the POC without using secrets from this repository.
 - Access to Wazuh Dashboard, Wazuh Indexer API, and TheHive UI/API.
 - Real credentials stored outside Git, for example in `/opt/SOC_DOCKER_STACKS.md` with mode `600`.
 
+Use `docs/environment-versions.md` as the reference baseline for host, Docker, Wazuh, Wazuh Agent, TheHive, Cassandra, Elasticsearch, and license versions.
+
 ## Build Order
 
 1. Create the shared Docker network.
@@ -110,6 +112,8 @@ queries/bootstrap-notifications.http
 queries/bootstrap-monitors.http
 ```
 
+`queries/bootstrap-denylist.http` creates the `soc-user-lists` index and the `ssh-success-login-policy` document used by the `5715` monitor.
+
 Replace `<THEHIVE_API_KEY>`, `<THEHIVE_ALERT_CHANNEL_ID>`, and `<THEHIVE_CASE_CHANNEL_ID>` with local values before running.
 
 ## Validate
@@ -139,4 +143,4 @@ Wait 60 to 90 seconds for indexing and monitor schedules, then use `queries/wazu
 | Repeated SSH/PAM failures | `rule.id=5551` | `Alert` with IP observable |
 | Successful SSH login by denylisted user | `rule.id=5715` and `data.dstuser` in denylist | Direct `Case` |
 
-If TheHive license is expired, Wazuh detections still appear but TheHive object creation may fail.
+The reference POC uses an active TheHive Community license, so TheHive alert and case writes are expected to succeed when API credentials and permissions are correct.

@@ -24,7 +24,7 @@ Use credentials from the protected local runbook, not from this repo.
 4. Generate the brute force event.
 5. Generate the denylisted successful login event.
 6. Search Wazuh alerts.
-7. Show TheHive `Alert` and `Case` if TheHive licensing permits writes, or show previously created evidence in read-only mode.
+7. Show the new TheHive `Alert` and `Case` created by the monitors.
 
 ## Generate Events
 
@@ -84,4 +84,4 @@ GET wazuh-alerts-*/_search
 - `5715` represents successful access; the security decision comes from policy enrichment with a denylist.
 - The denylist is indexed and can be managed dynamically from Dev Tools.
 - Wazuh and OpenSearch Alerting provide detection and routing logic.
-- TheHive provides investigation workflow when licensing permits writes.
+- TheHive Community provides investigation workflow for this POC.

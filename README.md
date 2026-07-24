@@ -23,10 +23,11 @@ This repo intentionally avoids real passwords, API keys, private keys, certifica
 | Path | Purpose |
 |---|---|
 | `docs/architecture.md` | Deployment and network overview |
+| `docs/environment-versions.md` | Confirmed host, Wazuh, TheHive, and Docker versions |
 | `docs/rebuild-from-zero.md` | End-to-end rebuild procedure |
 | `docs/stacks-wazuh.md` | Sanitized Wazuh stack notes |
 | `docs/stacks-thehive.md` | Sanitized TheHive stack notes |
-| `docs/thehive-setup.md` | TheHive org, users, license, and custom fields |
+| `docs/thehive-setup.md` | TheHive org, users, Community license, and custom fields |
 | `docs/opensearch-alerting-setup.md` | OpenSearch denylist, channels, and monitors |
 | `docs/wazuh-thehive-flow.md` | End-to-end integration flow |
 | `docs/rule-5551-bruteforce.md` | Brute force use case |
@@ -38,6 +39,16 @@ This repo intentionally avoids real passwords, API keys, private keys, certifica
 | `queries/*.http` | Copy/paste OpenSearch and TheHive API queries, including bootstrap snippets |
 | `scripts/*.sh` | Demo event generators |
 | `config-examples/*.example` | Placeholder-only local config templates |
+
+## Bootstrap Quick Links
+
+| Task | File |
+|---|---|
+| Create denylist index and policy document | `queries/bootstrap-denylist.http` |
+| Create TheHive notification channels | `queries/bootstrap-notifications.http` |
+| Create OpenSearch monitors | `queries/bootstrap-monitors.http` |
+| Create TheHive custom fields | `queries/bootstrap-thehive-custom-fields.http` |
+| Confirm environment versions | `docs/environment-versions.md` |
 
 ## URLs
 
@@ -60,7 +71,7 @@ Expected results:
 
 - `rule.id=5551` appears in Wazuh for source IP `45.33.109.18`.
 - `rule.id=5715` appears in Wazuh for `data.dstuser=admin` and source IP `127.0.0.1`.
-- When TheHive licensing permits writes, `5551` creates an `Alert` and `5715` creates a direct `Case`.
+- With the TheHive Community license active, `5551` creates an `Alert` and `5715` creates a direct `Case`.
 
 ## Security Note
 
